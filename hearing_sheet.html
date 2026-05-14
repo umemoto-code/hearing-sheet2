@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ホームページ制作 ヒアリングシート</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #F8F6F2;
+      --white:  #FFFFFF;
+      --ink:    #1A1A1A;
+      --mid:    #555;
+      --light:  #999;
+      --line:   #E5E0D8;
+      --accent: #2A5CFF;
+      --accent2:#E8F0FF;
+      --green:  #1A9E6A;
+      --green2: #E6F7F1;
+      --red:    #D94040;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--ink);
+      padding: 40px 0 32px;
+      text-align: center;
+    }
+    .header-label {
+      font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 12px;
+    }
+    .header-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(20px, 4vw, 28px);
+      color: #fff; letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    .header-sub {
+      font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em;
+    }
+    .header-bar {
+      width: 40px; height: 2px; background: var(--accent);
+      margin: 20px auto 0;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      background: var(--white); border-bottom: 1px solid var(--line);
+      padding: 20px 0; position: sticky; top: 0; z-index: 100;
+    }
+    .progress-inner {
+      max-width: 720px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; gap: 0;
+    }
+    .prog-step {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px; flex: 1; position: relative;
+    }
+    .prog-step::after {
+      content: ''; position: absolute; top: 14px; left: 50%; right: -50%;
+      height: 2px; background: var(--line); z-index: 0;
+    }
+    .prog-step:last-child::after { display: none; }
+    .prog-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--line); color: var(--light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; position: relative; z-index: 1;
+      transition: background .3s, color .3s;
+    }
+    .prog-step.done .prog-dot { background: var(--green); color: #fff; }
+    .prog-step.done::after { background: var(--green); }
+    .prog-step.active .prog-dot { background: var(--accent); color: #fff; }
+    .prog-label {
+      font-size: 9px; letter-spacing: 0.05em; color: var(--light);
+      white-space: nowrap;
+    }
+    .prog-step.active .prog-label, .prog-step.done .prog-label { color: var(--ink); }
+
+    /* ── MAIN ── */
+    .main {
+      max-width: 720px; margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* ── SECTION ── */
+    .form-section {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 2px; margin-bottom: 24px;
+      display: none;
+    }
+    .form-section.active { display: block; }
+    .section-head {
+      padding: 24px 32px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--accent2); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 500; flex-shrink: 0;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px; color: var(--ink); letter-spacing: 0.05em;
+    }
+    .section-desc { font-size: 11px; color: var(--light); margin-top: 3px; }
+    .section-body { padding: 32px; display: flex; flex-direction: column; gap: 28px; }
+
+    /* ── FORM FIELDS ── */
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field-label {
+      font-size: 12px; font-weight: 500; color: var(--ink); letter-spacing: 0.05em;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .required {
+      font-size: 9px; background: var(--red); color: #fff;
+      padding: 2px 6px; border-radius: 2px; letter-spacing: 0.05em;
+    }
+    .optional {
+      font-size: 9px; background: var(--line); color: var(--light);
+      padding: 2px 6px; border-radius: 2px; letter-spacing: 0.05em;
+    }
+    .field-hint { font-size: 11px; color: var(--light); line-height: 1.7; }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%; padding: 12px 16px;
+      border: 1px solid var(--line); border-radius: 2px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px; font-weight: 300; color: var(--ink);
+      background: var(--bg); outline: none;
+      transition: border-color .2s, background .2s;
+      appearance: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent); background: #fff;
+    }
+    textarea { resize: vertical; min-height: 100px; line-height: 1.8; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    /* ── RADIO / CHECKBOX GROUPS ── */
+    .choice-group { display: flex; flex-direction: column; gap: 10px; }
+    .choice-group.inline { flex-direction: row; flex-wrap: wrap; gap: 10px; }
+    .choice-item { position: relative; }
+    .choice-item input { position: absolute; opacity: 0; width: 0; height: 0; }
+    .choice-label {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border: 1px solid var(--line); border-radius: 2px;
+      font-size: 13px; color: var(--mid); background: var(--bg);
+      transition: border-color .2s, background .2s, color .2s;
+      line-height: 1.5;
+    }
+    .choice-item input:checked + .choice-label {
+      border-color: var(--accent); background: var(--accent2); color: var(--accent);
+    }
+    .choice-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 2px solid var(--line); flex-shrink: 0;
+      transition: border-color .2s, background .2s;
+      position: relative;
+    }
+    .choice-item input:checked + .choice-label .choice-dot {
+      border-color: var(--accent); background: var(--accent);
+    }
+    .choice-dot::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 6px; height: 6px; border-radius: 50%; background: #fff;
+      opacity: 0; transition: opacity .2s;
+    }
+    .choice-item input:checked + .choice-label .choice-dot::after { opacity: 1; }
+
+    /* checkbox style */
+    .check-dot { width: 16px; height: 16px; border-radius: 2px; border: 2px solid var(--line); flex-shrink: 0; transition: border-color .2s, background .2s; position: relative; }
+    .choice-item input:checked + .choice-label .check-dot {
+      border-color: var(--accent); background: var(--accent);
+    }
+    .check-dot::after {
+      content: '✓'; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-size: 10px; color: #fff; opacity: 0; transition: opacity .2s;
+    }
+    .choice-item input:checked + .choice-label .check-dot::after { opacity: 1; }
+
+    /* ── IMAGE UPLOAD AREA ── */
+    .upload-area {
+      border: 2px dashed var(--line); border-radius: 2px;
+      padding: 40px 24px; text-align: center; background: var(--bg);
+      transition: border-color .2s, background .2s;
+    }
+    .upload-area:hover { border-color: var(--accent); background: var(--accent2); }
+    .upload-icon { font-size: 32px; margin-bottom: 12px; }
+    .upload-text { font-size: 13px; color: var(--mid); line-height: 1.8; }
+    .upload-text span { color: var(--accent); text-decoration: underline; }
+
+    /* ── DIVIDER ── */
+    .field-divider { border: none; border-top: 1px solid var(--line); margin: 4px 0; }
+
+    /* ── NAV BUTTONS ── */
+    .nav-btns {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 32px; gap: 12px;
+    }
+    .btn-prev {
+      padding: 14px 32px; border: 1px solid var(--line); background: #fff;
+      color: var(--mid); font-size: 13px; letter-spacing: 0.05em;
+      font-family: 'Noto Sans JP', sans-serif; font-weight: 300;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-prev:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-next {
+      padding: 14px 40px; background: var(--accent); color: #fff;
+      border: none; font-size: 13px; letter-spacing: 0.08em;
+      font-family: 'Noto Sans JP', sans-serif; font-weight: 400;
+      box-shadow: 0 4px 20px rgba(42,92,255,0.25);
+      transition: background .2s, transform .2s, box-shadow .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-next:hover { background: #1A4CDD; transform: translateY(-1px); box-shadow: 0 8px 28px rgba(42,92,255,0.3); }
+    .btn-submit {
+      padding: 16px 48px; background: var(--green); color: #fff;
+      border: none; font-size: 14px; letter-spacing: 0.1em;
+      font-family: 'Noto Sans JP', sans-serif; font-weight: 400;
+      box-shadow: 0 4px 20px rgba(26,158,106,0.3);
+      transition: background .2s, transform .2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-submit:hover { background: #158a5c; transform: translateY(-1px); }
+
+    /* ── CONFIRM PAGE ── */
+    .confirm-section {
+      background: var(--white); border: 1px solid var(--line); border-radius: 2px;
+      margin-bottom: 24px; display: none;
+    }
+    .confirm-section.active { display: block; }
+    .confirm-head {
+      padding: 20px 32px; border-bottom: 1px solid var(--line);
+      font-family: 'Noto Serif JP', serif; font-size: 15px; color: var(--ink);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .confirm-body { padding: 24px 32px; display: flex; flex-direction: column; gap: 0; }
+    .confirm-row {
+      display: flex; gap: 20px; padding: 14px 0;
+      border-bottom: 1px solid var(--line); font-size: 13px;
+    }
+    .confirm-row:last-child { border: none; }
+    .confirm-key { width: 160px; flex-shrink: 0; color: var(--light); }
+    .confirm-val { color: var(--ink); line-height: 1.8; flex: 1; }
+
+    /* ── THANKS PAGE ── */
+    .thanks-page {
+      display: none; text-align: center; padding: 80px 24px;
+      background: var(--white); border: 1px solid var(--line);
+    }
+    .thanks-page.active { display: block; }
+    .thanks-icon { font-size: 64px; margin-bottom: 24px; }
+    .thanks-title { font-family:'Noto Serif JP',serif; font-size:24px; color:var(--green); margin-bottom:16px; }
+    .thanks-body { font-size:14px; line-height:2.2; color:var(--mid); }
+
+    /* ── STEP INDICATOR (in section) ── */
+    .step-badge {
+      display: inline-block; font-size: 10px; letter-spacing: 0.2em;
+      color: var(--accent); background: var(--accent2);
+      padding: 4px 10px; border-radius: 100px; margin-bottom: 4px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:600px){
+      .section-body { padding: 20px; }
+      .section-head { padding: 20px; }
+      .confirm-body { padding: 16px 20px; }
+      .confirm-row { flex-direction: column; gap: 4px; }
+      .confirm-key { width: auto; }
+      .choice-group.inline { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-label">Web Design Service</div>
+  <div class="header-title">ホームページ制作<br>ヒアリングシート</div>
+  <div class="header-sub">記入時間の目安：5〜10分</div>
+  <div class="header-bar"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="prog-step active" id="prog-1">
+      <div class="prog-dot">1</div>
+      <div class="prog-label">基本情報</div>
+    </div>
+    <div class="prog-step" id="prog-2">
+      <div class="prog-dot">2</div>
+      <div class="prog-label">デザイン</div>
+    </div>
+    <div class="prog-step" id="prog-3">
+      <div class="prog-dot">3</div>
+      <div class="prog-label">ページ内容</div>
+    </div>
+    <div class="prog-step" id="prog-4">
+      <div class="prog-dot">4</div>
+      <div class="prog-label">ご要望</div>
+    </div>
+    <div class="prog-step" id="prog-5">
+      <div class="prog-dot">✓</div>
+      <div class="prog-label">確認</div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ── STEP 1: 基本情報 ── -->
+  <div class="form-section active" id="step-1">
+    <div class="section-head">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">基本情報</div>
+        <div class="section-desc">お店・会社の基本的な情報を教えてください</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <div class="field-label">お店・会社名 <span class="required">必須</span></div>
+        <input type="text" id="shop-name" placeholder="例：こてじゅう 光町店">
+      </div>
+
+      <div class="field">
+        <div class="field-label">業種・業態 <span class="required">必須</span></div>
+        <select id="industry">
+          <option value="">選択してください</option>
+          <option>飲食店（カフェ・レストラン）</option>
+          <option>飲食店（居酒屋・バー）</option>
+          <option>美容室・ヘアサロン</option>
+          <option>ネイルサロン</option>
+          <option>エステ・マッサージ・整体</option>
+          <option>アパレル・ファッション</option>
+          <option>小売店・雑貨</option>
+          <option>医療・歯科・クリニック</option>
+          <option>士業（弁護士・税理士など）</option>
+          <option>工務店・リフォーム</option>
+          <option>フリーランス・個人事業</option>
+          <option>その他</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="field-label">所在地 <span class="required">必須</span></div>
+        <input type="text" id="address" placeholder="例：広島県広島市東区光町２丁目６－１">
+      </div>
+
+      <div class="field">
+        <div class="field-label">電話番号 <span class="optional">任意</span></div>
+        <input type="tel" id="tel" placeholder="例：090-0000-0000">
+      </div>
+
+      <div class="field">
+        <div class="field-label">メールアドレス <span class="required">必須</span></div>
+        <input type="email" id="email" placeholder="例：info@example.com">
+      </div>
+
+      <div class="field">
+        <div class="field-label">現在のホームページ <span class="optional">任意</span></div>
+        <div class="field-hint">すでにある場合はURLを教えてください</div>
+        <input type="url" id="current-url" placeholder="例：https://...">
+      </div>
+
+      <div class="field">
+        <div class="field-label">SNSアカウント <span class="optional">任意</span></div>
+        <div class="field-hint">Instagram・LINE・Twitterなどあればご記入ください</div>
+        <input type="text" id="sns" placeholder="例：@kotejuu_hikari（Instagram）">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── STEP 2: デザイン ── -->
+  <div class="form-section" id="step-2">
+    <div class="section-head">
+      <div class="section-num">2</div>
+      <div>
+        <div class="section-title">デザインのイメージ</div>
+        <div class="section-desc">どんな雰囲気のサイトにしたいか教えてください</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <div class="field-label">全体のテイスト <span class="required">必須</span></div>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="taste" value="和風・落ち着いた">
+            <div class="choice-label"><div class="choice-dot"></div>和風・落ち着いた雰囲気</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="taste" value="おしゃれ・スタイリッシュ">
+            <div class="choice-label"><div class="choice-dot"></div>おしゃれ・スタイリッシュ</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="taste" value="かわいい・ポップ">
+            <div class="choice-label"><div class="choice-dot"></div>かわいい・ポップ（韓国風など）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="taste" value="高級・ラグジュアリー">
+            <div class="choice-label"><div class="choice-dot"></div>高級・ラグジュアリー</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="taste" value="シンプル・ミニマル">
+            <div class="choice-label"><div class="choice-dot"></div>シンプル・ミニマル</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="taste" value="元気・にぎやか">
+            <div class="choice-label"><div class="choice-dot"></div>元気・にぎやか・親しみやすい</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">メインカラーのご希望 <span class="optional">任意</span></div>
+        <div class="field-hint">お店のイメージカラーや、使ってほしい色があれば教えてください</div>
+        <input type="text" id="color" placeholder="例：茶色系・黒・ゴールドを使いたい、など">
+      </div>
+
+      <div class="field">
+        <div class="field-label">参考にしたいサイト <span class="optional">任意</span></div>
+        <div class="field-hint">「こんな雰囲気にしたい」と思うサイトのURLや店名があれば教えてください</div>
+        <textarea id="ref-sites" placeholder="例：〇〇というお店のサイトみたいな感じ、https://..."></textarea>
+      </div>
+
+      <div class="field">
+        <div class="field-label">ロゴ・写真の準備 <span class="required">必須</span></div>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="checkbox" name="assets" value="logo">
+            <div class="choice-label"><div class="check-dot"></div>ロゴがある</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="assets" value="photo">
+            <div class="choice-label"><div class="check-dot"></div>店舗・商品の写真がある</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="assets" value="photo-request">
+            <div class="choice-label"><div class="check-dot"></div>写真撮影をお願いしたい（別途相談）</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="assets" value="none">
+            <div class="choice-label"><div class="check-dot"></div>特にない（フリー素材で対応でOK）</div>
+          </label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── STEP 3: ページ内容 ── -->
+  <div class="form-section" id="step-3">
+    <div class="section-head">
+      <div class="section-num">3</div>
+      <div>
+        <div class="section-title">ページの内容</div>
+        <div class="section-desc">サイトに掲載したい情報を教えてください</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <div class="field-label">掲載したいページ・セクション <span class="required">必須</span></div>
+        <div class="field-hint">必要なものをすべて選んでください</div>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="top">
+            <div class="choice-label"><div class="check-dot"></div>トップページ（キャッチコピー・写真）</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="about">
+            <div class="choice-label"><div class="check-dot"></div>お店・会社のご紹介</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="menu">
+            <div class="choice-label"><div class="check-dot"></div>メニュー・サービス一覧・料金表</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="gallery">
+            <div class="choice-label"><div class="check-dot"></div>ギャラリー・施術例・実績</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="staff">
+            <div class="choice-label"><div class="check-dot"></div>スタッフ紹介</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="review">
+            <div class="choice-label"><div class="check-dot"></div>お客様の声・口コミ</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="access">
+            <div class="choice-label"><div class="check-dot"></div>アクセス・営業時間・地図</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="contact">
+            <div class="choice-label"><div class="check-dot"></div>お問い合わせフォーム</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="reserve">
+            <div class="choice-label"><div class="check-dot"></div>予約ボタン（ホットペッパー等への誘導）</div>
+          </label>
+          <label class="choice-item">
+            <input type="checkbox" name="pages" value="news">
+            <div class="choice-label"><div class="check-dot"></div>お知らせ・ブログ</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">キャッチコピー・お店の説明文 <span class="optional">任意</span></div>
+        <div class="field-hint">サイトのトップに載せたい言葉や、お店の特徴・こだわりを教えてください（なければこちらでご提案します）</div>
+        <textarea id="copy" placeholder="例：広島が誇るお好み焼きを、心を込めて焼き上げます。など"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="field-label">メニュー・料金 <span class="optional">任意</span></div>
+        <div class="field-hint">掲載したいメニューや料金があれば教えてください</div>
+        <textarea id="menu-detail" placeholder="例：&#10;広島風お好み焼き ¥900〜&#10;もんじゃ焼き ¥800〜&#10;鉄板焼き ¥700〜"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="field-label">営業時間・定休日 <span class="optional">任意</span></div>
+        <input type="text" id="hours" placeholder="例：月〜金 17:00〜翌1:00、土日祝 12:00〜24:00、不定休">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── STEP 4: ご要望・予算 ── -->
+  <div class="form-section" id="step-4">
+    <div class="section-head">
+      <div class="section-num">4</div>
+      <div>
+        <div class="section-title">ご要望・予算感</div>
+        <div class="section-desc">最後に予算感やその他のご要望を教えてください</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <div class="field">
+        <div class="field-label">制作費のご予算感 <span class="required">必須</span></div>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="budget" value="〜3万円">
+            <div class="choice-label"><div class="choice-dot"></div>〜3万円（シンプルな1ページ構成）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="budget" value="3〜5万円">
+            <div class="choice-label"><div class="choice-dot"></div>3〜5万円（標準的な構成）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="budget" value="5〜10万円">
+            <div class="choice-label"><div class="choice-dot"></div>5〜10万円（こだわりのデザイン）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="budget" value="10万円〜">
+            <div class="choice-label"><div class="choice-dot"></div>10万円〜（フルオーダー）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="budget" value="相談したい">
+            <div class="choice-label"><div class="choice-dot"></div>まずは相談したい</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">月額管理・更新サービス <span class="required">必須</span></div>
+        <div class="field-hint">制作後の更新・維持管理をご希望ですか？（サーバー管理・内容更新・サポートなど）</div>
+        <div class="choice-group">
+          <label class="choice-item">
+            <input type="radio" name="monthly" value="希望する（月額プランで管理をお任せしたい）">
+            <div class="choice-label"><div class="choice-dot"></div>希望する（月額プランで管理をお任せしたい）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="monthly" value="内容によって検討したい">
+            <div class="choice-label"><div class="choice-dot"></div>内容によって検討したい</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="monthly" value="自分で管理したい">
+            <div class="choice-label"><div class="choice-dot"></div>自分で管理したい</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">公開希望時期 <span class="optional">任意</span></div>
+        <div class="choice-group inline">
+          <label class="choice-item">
+            <input type="radio" name="deadline" value="急いでいる（1ヶ月以内）">
+            <div class="choice-label"><div class="choice-dot"></div>急いでいる（1ヶ月以内）</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="deadline" value="2〜3ヶ月以内">
+            <div class="choice-label"><div class="choice-dot"></div>2〜3ヶ月以内</div>
+          </label>
+          <label class="choice-item">
+            <input type="radio" name="deadline" value="急いでいない">
+            <div class="choice-label"><div class="choice-dot"></div>急いでいない</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">その他ご要望・気になること <span class="optional">任意</span></div>
+        <div class="field-hint">何でもお気軽にご記入ください</div>
+        <textarea id="other" placeholder="例：スマホでも見やすくしてほしい、Instagramと連携したい、メニューを自分で更新できるようにしたい、など"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── STEP 5: 確認 ── -->
+  <div class="confirm-section" id="step-5">
+    <div class="confirm-head">
+      ✅ &nbsp;入力内容の確認
+    </div>
+    <div id="confirm-body" class="confirm-body"></div>
+  </div>
+
+  <!-- ── THANKS ── -->
+  <div class="thanks-page" id="thanks">
+    <div class="thanks-icon">🎉</div>
+    <div class="thanks-title">送信完了しました！</div>
+    <div class="thanks-body">
+      ヒアリングシートのご記入ありがとうございます。<br>
+      内容を確認の上、2営業日以内にご連絡いたします。<br><br>
+      お急ぎの場合はお電話にてご連絡ください。
+    </div>
+  </div>
+
+  <!-- ── NAV BUTTONS ── -->
+  <div class="nav-btns" id="nav-btns">
+    <button class="btn-prev" id="btn-prev" onclick="prevStep()" style="visibility:hidden;">← 前へ</button>
+    <button class="btn-next" id="btn-next" onclick="nextStep()">次へ →</button>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  function updateProgress() {
+    for (let i = 1; i <= totalSteps + 1; i++) {
+      const prog = document.getElementById('prog-' + i);
+      if (!prog) continue;
+      prog.classList.remove('active', 'done');
+      if (i < currentStep) prog.classList.add('done');
+      else if (i === currentStep) prog.classList.add('active');
+    }
+  }
+
+  function showStep(step) {
+    // hide all
+    document.querySelectorAll('.form-section, .confirm-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('thanks').classList.remove('active');
+
+    if (step <= totalSteps) {
+      document.getElementById('step-' + step).classList.add('active');
+    } else {
+      buildConfirm();
+      document.getElementById('step-5').classList.add('active');
+    }
+
+    // buttons
+    const prev = document.getElementById('btn-prev');
+    const next = document.getElementById('btn-next');
+    const navBtns = document.getElementById('nav-btns');
+
+    navBtns.style.display = 'flex';
+    prev.style.visibility = step > 1 ? 'visible' : 'hidden';
+
+    if (step <= totalSteps) {
+      next.textContent = '次へ →';
+      next.className = 'btn-next';
+      next.onclick = nextStep;
+    } else {
+      next.textContent = '✉ この内容で送信する';
+      next.className = 'btn-submit';
+      next.onclick = submitForm;
+    }
+
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextStep() {
+    if (currentStep <= totalSteps) {
+      currentStep++;
+      showStep(currentStep);
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      showStep(currentStep);
+    }
+  }
+
+  function getRadioValue(name) {
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : '未回答';
+  }
+
+  function getCheckboxValues(name) {
+    const els = document.querySelectorAll(`input[name="${name}"]:checked`);
+    return els.length ? Array.from(els).map(e => e.value).join('、') : '未選択';
+  }
+
+  function buildConfirm() {
+    const data = [
+      { sec: '基本情報', rows: [
+        { k: 'お店・会社名', v: document.getElementById('shop-name').value || '未記入' },
+        { k: '業種', v: document.getElementById('industry').value || '未選択' },
+        { k: '所在地', v: document.getElementById('address').value || '未記入' },
+        { k: '電話番号', v: document.getElementById('tel').value || '未記入' },
+        { k: 'メール', v: document.getElementById('email').value || '未記入' },
+        { k: '現在のHP', v: document.getElementById('current-url').value || 'なし' },
+        { k: 'SNS', v: document.getElementById('sns').value || 'なし' },
+      ]},
+      { sec: 'デザイン', rows: [
+        { k: 'テイスト', v: getRadioValue('taste') },
+        { k: 'カラー', v: document.getElementById('color').value || '未記入' },
+        { k: '参考サイト', v: document.getElementById('ref-sites').value || 'なし' },
+        { k: '素材', v: getCheckboxValues('assets') },
+      ]},
+      { sec: 'ページ内容', rows: [
+        { k: '掲載ページ', v: getCheckboxValues('pages') },
+        { k: 'キャッチコピー', v: document.getElementById('copy').value || '未記入' },
+        { k: 'メニュー・料金', v: document.getElementById('menu-detail').value || '未記入' },
+        { k: '営業時間', v: document.getElementById('hours').value || '未記入' },
+      ]},
+      { sec: 'ご要望・予算', rows: [
+        { k: '予算感', v: getRadioValue('budget') },
+        { k: '月額管理', v: getRadioValue('monthly') },
+        { k: '公開希望時期', v: getRadioValue('deadline') },
+        { k: 'その他ご要望', v: document.getElementById('other').value || 'なし' },
+      ]},
+    ];
+
+    let html = '';
+    data.forEach(sec => {
+      html += `<div class="confirm-head" style="margin-top:8px;">${sec.sec}</div><div class="confirm-body">`;
+      sec.rows.forEach(row => {
+        html += `<div class="confirm-row"><div class="confirm-key">${row.k}</div><div class="confirm-val">${row.v}</div></div>`;
+      });
+      html += '</div>';
+    });
+    document.getElementById('confirm-body').innerHTML = html;
+  }
+
+  function submitForm() {
+    document.getElementById('step-5').classList.remove('active');
+    document.getElementById('nav-btns').style.display = 'none';
+    document.getElementById('thanks').classList.add('active');
+    // ここにメール送信処理などを追加できます
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // init
+  showStep(1);
+</script>
+</body>
+</html>
